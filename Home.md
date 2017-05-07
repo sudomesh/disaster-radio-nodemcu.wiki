@@ -1,9 +1,7 @@
 Welcome to the disaster-radio-nodemcu wiki!
 
-# Getting started 
-
 # Flashing the ESP8266 
-Just like mothers forget their painful childbirth, folks that flash nodemcu onto esp8266 often block out the painful memory of connecting the the board and flashing the firmware.  
+Folks that flash nodemcu onto esp8266 often block out the painful memory of connecting the the board and flashing the firmware.
 
 This page attempt to record attempts to flash specific esp8266 boards with specific nodemcu firmware versions.  
 
@@ -15,24 +13,34 @@ In addition to various models of the ESP8266, there are also numerous dev boards
 
 ##   
 esp8266 - esp12F on wimos d1 mini devboard
+
 nodemcu - created at https://nodemcu-build.com 
+
 pip/python version - pip --version pip 9.0.1 from /usr/local/lib/python2.7/dist-packages (python 2.7)
+
 esptool version - v1.3 from https://github.com/marcelstoer/nodemcu-pyflasher @ a233e6f3f3cd068c0ee591b02d056c3f306c0502
+
 host os - ubuntu 16.04 - 
 
 baud rate - 115200
+
 flash mode - dual flash
+
 erase flash - yes, wipes all data
+
 firmware - nodemcu-master-11-modules-2017-04-03-06-33-17-integer.bin 
+
 firmware sha256 - 8d0a5daee808ebe9a13c89f0192713c35ec0f5d6344a86d8b20c6cf6876f8716)
 
 
 
 (every time you flash)
+```
 ./esptool.py -p /dev/ttyUSB0 erase_flash
 ./esptool.py -p /dev/ttyUSB0 write_flash -fm dio 0x00000 nodemcu-master-11-modules-2017-04-03-06-33-17-integer.bin
+```
 
-log ...
+expected results during / after flashing: 
 ```
 Connecting.... 
 Running Cesanta flasher stub... 
@@ -51,23 +59,22 @@ Flash params set to 0x0240 Verifying 0x8d9c0 (580032) bytes @ 0x00000000 in flas
 
 verify that the nodemcu firmware runs by:
 
-1. connect to esp8266 using [sudo screen /dev/ttyUSB0 115200 
-2. type [=wifi.app.getconfig()
-3. expected result something like: 
-> ESP_2161DB
+1. connect to esp8266 using ```sudo screen /dev/ttyUSB0 115200``` 
+2. type ```=wifi.app.getconfig()```
+3. expected result something like ```> ESP_2161DB```
 
 4. verify that in your wifi network list, you see this SSID
 
 For devboard XYZ, you can turn on the LED by executing -
 
 first set pin 4 to be an output (this is actually GPIO2 which is connected to the blue LED)
-gpio.mode(4, gpio.OUTPUT)
+```gpio.mode(4, gpio.OUTPUT)```
 
 Now write the a value of 0 to this pin (the led is wired to be active low)
-gpio.write(4, gpio.LOW)
+```gpio.write(4, gpio.LOW)```
 
 Turn it off by:
-gpio.write(4, gpio.HIGH)
+```gpio.write(4, gpio.HIGH)```
 
 http://www.nodemcu.com/index_en.html for examples 
 api docs: http://nodemcu.readthedocs.io/en/master/
