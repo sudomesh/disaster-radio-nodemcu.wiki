@@ -1,6 +1,6 @@
 Welcome to the disaster-radio-nodemcu wiki!
 
-# Flashing the ESP8266 
+# Getting start with NodeMCU on ESP8266 
 Folks that flash nodemcu onto esp8266 often block out the painful memory of connecting the the board and flashing the firmware.
 
 This page attempt to record attempts to flash specific esp8266 boards with specific nodemcu firmware versions.  
@@ -32,7 +32,7 @@ firmware - nodemcu-master-11-modules-2017-04-03-06-33-17-integer.bin
 
 firmware sha256 - 8d0a5daee808ebe9a13c89f0192713c35ec0f5d6344a86d8b20c6cf6876f8716)
 
-
+## Flashing NodeMCU
 
 (every time you flash)
 ```
@@ -59,11 +59,15 @@ Flash params set to 0x0240 Verifying 0x8d9c0 (580032) bytes @ 0x00000000 in flas
 
 verify that the nodemcu firmware runs by:
 
+## Getting wifi SSID
+
 1. connect to esp8266 using ```sudo screen /dev/ttyUSB0 115200``` 
 2. type ```=wifi.app.getconfig()```
 3. expected result something like ```> ESP_2161DB```
 
 4. verify that in your wifi network list, you see this SSID
+
+## Let there be light - controlling the dev board LED
 
 For devboard XYZ, you can turn on the LED by executing -
 
