@@ -2,26 +2,16 @@ Welcome to the disaster-radio-nodemcu wiki!
 
 # Getting started 
 
-WELCOME TO RISEUP'S ETHERPAD!
-
- WARNING: this pad is accessible by anyone who has the address to this pad, if you used an obvious name for the pad, it could be guessed.
- WARNING: This pad will be DELETED if 30 days go by with no edits. There is NO WAY to recover the pad after this happens, so be careful!
-
-  Riseup is a collective providing secure online communication tools for people and groups working on liberatory social change. If you appreciate the tools Riseup provides, please contribute! We rely on contributions by users to exist: https://riseup.net/donate
-
-
-
-
-It is often difficult to determine exactly which model of ESP8266 you are using. To help identify your particular model, the following link maybe helpful:
-    http://www.esp8266.com/wiki/doku.php?id=esp8266-module-family
-If you are unable to connect to your your board or ubnable to successfully flash it, you will have to identify it soley by picture.
-
-In addition to various models of the ESP8266, there are also numerous dev boards which you may have. (note: It is highly recommended that you purchase a dev board 
-
 # Flashing the ESP8266 
 Just like mothers forget their painful childbirth, folks that flash nodemcu onto esp8266 often block out the painful memory of connecting the the board and flashing the firmware.  
 
 This page attempt to record attempts to flash specific esp8266 boards with specific nodemcu firmware versions.  
+
+It is often difficult to determine exactly which model of ESP8266 you are using. To help identify your particular model, the following link maybe helpful:
+    http://www.esp8266.com/wiki/doku.php?id=esp8266-module-family
+If you are unable to connect to your your board or ubable to successfully flash it, you will have to identify it solely by picture.
+
+In addition to various models of the ESP8266, there are also numerous dev boards which you may have. (note: It is highly recommended that you purchase a dev board 
 
 ##   
 esp8266 - esp12F on wimos d1 mini devboard
@@ -37,7 +27,13 @@ firmware - nodemcu-master-11-modules-2017-04-03-06-33-17-integer.bin
 firmware sha256 - 8d0a5daee808ebe9a13c89f0192713c35ec0f5d6344a86d8b20c6cf6876f8716)
 
 
-log - 
+
+(every time you flash)
+./esptool.py -p /dev/ttyUSB0 erase_flash
+./esptool.py -p /dev/ttyUSB0 write_flash -fm dio 0x00000 nodemcu-master-11-modules-2017-04-03-06-33-17-integer.bin
+
+log ...
+```
 Connecting.... 
 Running Cesanta flasher stub... 
 Erasing flash (this may take a while)... 
@@ -49,10 +45,7 @@ Leaving...
 Verifying just-written flash... 
 Flash params set to 0x0240 Verifying 0x8d9c0 (580032) bytes @ 0x00000000 in flash against /home/jorrit/proj/sudomesh/disaster-radio-nodemcu/firmware/nodemcu-master-11-modules-2017-04-03-06-33-17-integer.bin... 
 -- verify OK (digest matched)U
-
-(every time you flash)
-./esptool.py -p /dev/ttyUSB0 erase_flash
-./esptool.py -p /dev/ttyUSB0 write_flash -fm dio 0x00000 nodemcu-master-11-modules-2017-04-03-06-33-17-integer.bin
+```
 
 
 
