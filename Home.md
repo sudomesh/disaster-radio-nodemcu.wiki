@@ -82,5 +82,5 @@ Now write the a value of 0 to this pin (the led is wired to be active low)
 Turn it off by:
 ```gpio.write(4, gpio.HIGH)```
 
-for further examples: http://www.nodemcu.com/index_en.html
+for further examples: http://www.nodemcu.com/index_en.html  
 api docs: http://nodemcu.readthedocs.io/en/master/
