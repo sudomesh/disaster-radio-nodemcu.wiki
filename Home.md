@@ -1,6 +1,6 @@
 Welcome to the disaster-radio-nodemcu wiki!
 
-# Getting start with NodeMCU on ESP8266 
+# Getting started 
 Folks that flash nodemcu onto esp8266 often block out the painful memory of connecting the the board and flashing the firmware.
 
 This page attempt to record attempts to flash specific esp8266 boards with specific nodemcu firmware versions.  
