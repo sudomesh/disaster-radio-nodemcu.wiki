@@ -11,7 +11,7 @@ If you are unable to connect to your your board or ubable to successfully flash 
 
 In addition to various models of the ESP8266, there are also numerous development boards. (note: It is highly recommended that you purchase a dev board, we will not discuss the wiring necessary for a bare bones ESP8266).  
 ##   
-esp8266 - esp12F on wimos d1 mini devboard
+esp8266 - esp12F on WeMos D1 mini devboard
 
 nodemcu - created at https://nodemcu-build.com 
 
