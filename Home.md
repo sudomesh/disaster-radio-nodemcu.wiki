@@ -12,10 +12,10 @@ If you are unable to connect to your your board or ubable to successfully flash 
 In addition to various models of the ESP8266, there are also numerous development boards. (note: It is highly recommended that you purchase a dev board, we will not discuss the wiring necessary for a bare bones ESP8266).  
 ##
 This firmware and flashing method is known to work on the following variations of ESP8266s and dev kits
-ESP-01 dead bug wiring and FTDI adapter
-ESP-07 dead bug (maybe?)
+ESP-01 dead bug wiring and FTDI adapter  
+ESP-07 dead bug (maybe?)  
 ESP-12 on NodeMCU v1.0  
-ESP-12F on WeMos D1 mini devboard
+ESP-12F on WeMos D1 mini devboard  
 
 nodemcu - created at https://nodemcu-build.com 
 
