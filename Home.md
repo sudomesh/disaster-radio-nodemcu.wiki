@@ -5,12 +5,11 @@ Folks that flash nodemcu onto esp8266 often block out the painful memory of conn
 
 This page attempt to record attempts to flash specific esp8266 boards with specific nodemcu firmware versions.  
 
-It is often difficult to determine exactly which model of ESP8266 you are using. To help identify your particular model, the following link maybe helpful:
-    http://www.esp8266.com/wiki/doku.php?id=esp8266-module-family
-If you are unable to connect to your your board or ubable to successfully flash it, you will have to identify it solely by picture.
+It is often difficult to determine exactly which model of ESP8266 you are using. To help identify your particular model, the following link maybe helpful:  
+    http://www.esp8266.com/wiki/doku.php?id=esp8266-module-family  
+If you are unable to connect to your your board or ubable to successfully flash it, you will have to identify it solely by picture.  
 
-In addition to various models of the ESP8266, there are also numerous dev boards which you may have. (note: It is highly recommended that you purchase a dev board 
-
+In addition to various models of the ESP8266, there are also numerous development boards. (note: It is highly recommended that you purchase a dev board, we will not discuss the wiring necessary for a bare bones ESP8266).  
 ##   
 esp8266 - esp12F on wimos d1 mini devboard
 
@@ -24,7 +23,7 @@ host os - ubuntu 16.04 -
 
 baud rate - 115200
 
-flash mode - dual flash
+flash mode - dual flash (dio)
 
 erase flash - yes, wipes all data
 
@@ -33,11 +32,14 @@ firmware - nodemcu-master-11-modules-2017-04-03-06-33-17-integer.bin
 firmware sha256 - 8d0a5daee808ebe9a13c89f0192713c35ec0f5d6344a86d8b20c6cf6876f8716)
 
 ## Flashing NodeMCU
-
+You can use the nodemcu-flaser if you prefer; however, this is little more than a GUI wrapper for the python package, esptool. It is recommended to simply become familiar with esptool, since it is more versatile. To install esptool:
+```
+pip install esptool
+```
 (every time you flash)
 ```
-./esptool.py -p /dev/ttyUSB0 erase_flash
-./esptool.py -p /dev/ttyUSB0 write_flash -fm dio 0x00000 nodemcu-master-11-modules-2017-04-03-06-33-17-integer.bin
+esptool.py -p /dev/ttyUSB0 erase_flash
+esptool.py -p /dev/ttyUSB0 write_flash -fm dio 0x00000 nodemcu-master-11-modules-2017-04-03-06-33-17-integer.bin
 ```
 
 expected results during / after flashing: 
@@ -51,7 +53,7 @@ Flash params set to 0x0240 Writing 581632 @ 0x0...
 Wrote 581632 bytes at 0x0 in 50.3 seconds (92.5 kbit/s)... 
 Leaving... 
 Verifying just-written flash... 
-Flash params set to 0x0240 Verifying 0x8d9c0 (580032) bytes @ 0x00000000 in flash against /home/jorrit/proj/sudomesh/disaster-radio-nodemcu/firmware/nodemcu-master-11-modules-2017-04-03-06-33-17-integer.bin... 
+Flash params set to 0x0240 Verifying 0x8d9c0 (580032) bytes @ 0x00000000 in flash against ~/disaster-radio-nodemcu/firmware/nodemcu-master-11-modules-2017-04-03-06-33-17-integer.bin... 
 -- verify OK (digest matched)U
 ```
 
@@ -80,5 +82,5 @@ Now write the a value of 0 to this pin (the led is wired to be active low)
 Turn it off by:
 ```gpio.write(4, gpio.HIGH)```
 
-http://www.nodemcu.com/index_en.html for examples 
+for further examples: http://www.nodemcu.com/index_en.html
 api docs: http://nodemcu.readthedocs.io/en/master/
