@@ -1,13 +1,13 @@
 Welcome to the disaster-radio-nodemcu wiki!
 
 # Getting started 
-Folks that flash nodemcu onto esp8266 often block out the painful memory of connecting the the board and flashing the firmware.
+Folks that flash nodemcu onto esp8266 often block out the painful memory of connecting to the the board and flashing the firmware for the first time.
 
 This page attempt to record attempts to flash specific esp8266 boards with specific nodemcu firmware versions.  
 
 It is often difficult to determine exactly which model of ESP8266 you are using. To help identify your particular model, the following link maybe helpful:  
     http://www.esp8266.com/wiki/doku.php?id=esp8266-module-family  
-If you are unable to connect to your your board or ubable to successfully flash it, you will have to identify it solely by picture.  
+If you are unable to connect to your board or unable to successfully flash it, you will have to identify it solely by picture.  
 
 In addition to various models of the ESP8266, there are also numerous development boards. (note: It is highly recommended that you purchase a dev board, we will not discuss the wiring necessary for a bare bones ESP8266).  
 ##
