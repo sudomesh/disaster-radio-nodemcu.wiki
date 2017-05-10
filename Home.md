@@ -71,7 +71,7 @@ verify that the nodemcu firmware runs by:
 ## Getting wifi SSID
 
 1. connect to esp8266 using ```sudo screen /dev/ttyUSB0 115200``` 
-2. type ```=wifi.app.getconfig()```
+2. type ```=wifi.ap.getconfig()```
 3. expected result something like ```> ESP_2161DB```
 
 4. verify that in your wifi network list, you see this SSID
