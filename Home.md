@@ -14,7 +14,7 @@ In addition to various models of the ESP8266, there are also numerous developmen
 This firmware and flashing method is known to work on the following variations of ESP8266s and dev kits:  
 
 ESP-01 dead bug wiring and FTDI adapter  
-ESP-07 dead bug wiring and FTDI adapter 
+ESP-07 dead bug wiring and FTDI adapter  
 ESP-12F on WeMos D1 mini  
 ESP-12E/Q on NodeMCU v1.0 
 
