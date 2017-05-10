@@ -12,17 +12,22 @@ If you are unable to connect to your board or unable to successfully flash it, y
 In addition to various models of the ESP8266, there are also numerous development boards. (note: It is highly recommended that you purchase a dev board, we will not discuss the wiring necessary for a bare bones ESP8266).  
 ##
 This firmware and flashing method is known to work on the following variations of ESP8266s and dev kits:  
+
 ESP-01 dead bug wiring and FTDI adapter  
-ESP-07 dead bug (maybe?)  
+ESP-07 dead bug wiring and FTDI adapter 
 ESP-12F on WeMos D1 mini  
 ESP-12E/Q on NodeMCU v1.0 
 
-nodemcu - created at https://nodemcu-build.com 
+# pre-reqs
 
-pip/python version - pip --version pip 9.0.1 from /usr/local/lib/python2.7/dist-packages (python 2.7)
+1. nodemcu (runs on the chip) - created at https://nodemcu-build.com 
+1. pip/python version (to help flashing) - pip --version pip 9.0.1 from /usr/local/lib/python2.7/dist-packages (python 2.7)
+1. esptool (flasher) - v1.3 from https://github.com/marcelstoer/nodemcu-pyflasher @ a233e6f3f3cd068c0ee591b02d056c3f306c0502
 
-esptool version - v1.3 from https://github.com/marcelstoer/nodemcu-pyflasher @ a233e6f3f3cd068c0ee591b02d056c3f306c0502
 
+# run-through for ESP-12F on WeMos D1 mini - May 2017 
+
+settings 
 host os - ubuntu 16.04 - 
 
 baud rate - 115200
@@ -60,8 +65,6 @@ Verifying just-written flash...
 Flash params set to 0x0240 Verifying 0x8d9c0 (580032) bytes @ 0x00000000 in flash against ~/disaster-radio-nodemcu/firmware/nodemcu-master-11-modules-2017-04-03-06-33-17-integer.bin... 
 -- verify OK (digest matched)U
 ```
-
-
 
 verify that the nodemcu firmware runs by:
 
