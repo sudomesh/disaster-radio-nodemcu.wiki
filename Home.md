@@ -91,3 +91,54 @@ Turn it off by:
 
 for further examples: http://www.nodemcu.com/index_en.html  
 api docs: http://nodemcu.readthedocs.io/en/master/
+
+#esp-open toolchain!
+If you have become bored with writing Lua scripts for your ESP8266, you may become curious about the numerous options for compile directly to C. You may even begin to think build your own firmware in pure C.
+
+Folks who go down path almost always completely forget how they originally built their gcc toolchain and got that first successful make. 
+
+This is an attempt to record one such attempt. It will be assumed that you have worked through the preceding NodeMCU/Lua guide and already have successfully used your machine for flashing one of the aforementioned dev boards.
+
+We'll attempt to build the relatively popular [esp-open-rtos](https://github.com/SuperHouse/esp-open-rtos). But before we can do that we must build the [esp-open-sdk](https://github.com/pfalcon/esp-open-sdk) on which it is based. To do this:
+```
+git clone --recursive https://github.com/pfalcon/esp-open-sdk.git
+```
+and then move the folder to somewhere it can remain permanently, perhaps the ```/opt/``` director. The following worked well for:
+```
+sudo mv esp-open-sdk /opt/.
+```
+Now you can build the gcc toolchain as suggested in the esp-open-rtos instructions (go grab a coffee or slice of pizza, this will take awhile):
+```
+make toolchain esptool libhal STANDALONE=n
+```
+After finishing your coffee, return to the terminal and add the newly created toolchain to your PATH with the following command (assuming you used the path suggested in this guide):
+```
+export PATH=$PATH:/opt/esp-open-sdk/xtensa-lx106-elf/bin
+```
+Finally, we can move on to the original goal of setting up esp-open-rtos (unless you have yet to install esptool.py...if so, check out the previous guide, spoiler: you'll use pip):
+```
+git clone --recursive https://github.com/Superhouse/esp-open-rtos.git
+```
+This is repo can be stored anywhere convenient, perhaps in your home directory. However, before trying to flash any of the examples you may need to modify the ```parameters.mk``` file. This determines the default parameters for flashing your ESP8266. This can very based on the dev board you are using, however, you should be able to use the same parameters that worked when flashing the NodeMCU firmware. Assuming you are using one of the boards recommended in the previous guide, there should only be one change necessary. Open ```parameters.mk``` in your text editor of choice and change line that reads ```FLASH_MODE ?= qio``` to ```FLASH_MODE ?= dio```. If you are using some strange version of ESP8266, you may need to play around with other settings.
+
+You will also need to create a new file called ```private_ssid_config.h``` within the ```include``` directory, and should read as follows:
+```
+#define WIFI_SSID "mywifissid"
+#define WIFI_PASS "my secret password"
+```
+For open wireless networks, the WIFI_PASS constant should be left null, like so:
+```
+#define WIFI_SSID "peoplesopen.net"
+#define WIFI_PASS ""
+```
+Finally, finally, finally, you can build one of the example programs using the following command from the root of the esp-open-rtos repo:
+```
+make flash -j4 -C examples/http_get ESPPORT=/dev/ttyUSB0
+```
+To check that the build and flash were successful, screen into the ESP8266 with screen:
+```
+screen /dev/ttyUSB0 115200
+```
+
+ 
+
