@@ -93,7 +93,7 @@ for further examples: http://www.nodemcu.com/index_en.html
 api docs: http://nodemcu.readthedocs.io/en/master/
 
 # esp-open toolchain!
-If you have become bored with writing Lua scripts for your ESP8266, you may become curious about the numerous options for compile directly to C. You may even begin to think build your own firmware in pure C.
+If you have become bored with writing Lua scripts for your ESP8266, you may become curious about the numerous options for compiling directly to C. You may even begin to think of building your own firmware in pure C.
 
 Folks who go down path almost always completely forget how they originally built their gcc toolchain and got that first successful make. 
 
