@@ -139,6 +139,40 @@ To check that the build and flash were successful, screen into the ESP8266 with 
 ```
 screen /dev/ttyUSB0 115200
 ```
+You should observe something like this:
+```
+Starting again!
+Running DNS lookup for chainxor.org...
+DNS lookup succeeded. IP=163.172.24.210
+... allocated socket
+... connected
+... socket send success
+<?xml version="1.0" encoding="utf-8" ?>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN"
+    "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+  <head>
+    <title>chainxor.org</title>
+    <!-- I almost registered seexor.org, instead -->
+  </head>
+  <body>
+    <div style="text-align:center; font-size:5em; margin-top:1.5em; white-space:nowrap">
+            &oplus; &oplus; &oplus; &oplus; &oplus;
+    </div>
+    <div style="text-align:center; line-height:200%;">
+      <a href="openwrt-zipit">OpenWRT for ZipIt Z2 handhelds</a><br/>
+      <a href="rtorgmode">rtorgmode</a><br/>
+      <a href="flickgel">flickgel</a><br/><br/>
+      <a href="http://www.projectgus.com/">projectgus</a><br/>
+    </div>
+  </body>
+</html>
+... done reading from socket. Last read return=0 errno=128
+successes = 15 failures = 0
+```
+
+If so, you have successfully built the esp-open-rtos and its prerequisite gcc toolchain! Woo-Hoo!
+Perhaps now you can move on to building [esp-lisp](https://github.com/yesco/esp-lisp) which originally inspired this guide.
 
  
 
