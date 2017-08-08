@@ -94,7 +94,7 @@ api docs: http://nodemcu.readthedocs.io/en/master/
 
 # esp-open toolchain!
 
-If you have become bored with writing Lua scripts for your ESP8266, you may become curious about the numerous options for compiling directly to C. You may even begin to think of building your own firmware in pure C.
+If you have become bored with writing Lua scripts for your ESP8266, you may become curious about the numerous options for compiling directly from C code. You may even begin to think of building your own firmware in pure C. (note: you will always be limited by Espressif's [closed-source API](http://espressif.com/sites/default/files/documentation/2c-esp8266_non_os_sdk_api_reference_en.pdf)).
 
 Folks who go down path almost always completely forget how they originally built their gcc toolchain and got that first successful make. 
 
