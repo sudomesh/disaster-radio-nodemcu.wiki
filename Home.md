@@ -93,9 +93,12 @@ for further examples: http://www.nodemcu.com/index_en.html
 api docs: http://nodemcu.readthedocs.io/en/master/
 
 # esp-open toolchain!
+
 If you have become bored with writing Lua scripts for your ESP8266, you may become curious about the numerous options for compiling directly to C. You may even begin to think of building your own firmware in pure C.
 
 Folks who go down path almost always completely forget how they originally built their gcc toolchain and got that first successful make. 
+
+This guide is still relevant, but it is advisable to use a VM for your gcc toolchain. Follow [this guide](http://www.esp8266.com/wiki/doku.php?id=toolchain#how_to_setup_a_vm_to_host_your_toolchain) if you wish to use a VM, otherwise continue.
 
 This is an attempt to record one such attempt. It will be assumed that you have worked through the preceding NodeMCU/Lua guide and already have successfully used your machine for flashing one of the aforementioned dev boards.
 
