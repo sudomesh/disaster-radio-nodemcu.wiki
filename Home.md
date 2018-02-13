@@ -43,7 +43,7 @@ firmware sha256 - 8d0a5daee808ebe9a13c89f0192713c35ec0f5d6344a86d8b20c6cf6876f87
 ## Flashing NodeMCU
 You can use the nodemcu-flaser if you prefer; however, this is little more than a GUI wrapper for the python package, esptool. It is recommended to simply become familiar with esptool, since it is more versatile. To install esptool:
 ```
-pip install esptool
+sudo pip install esptool
 ```
 (every time you flash)
 ```
